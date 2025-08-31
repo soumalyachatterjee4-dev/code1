@@ -1,0 +1,12 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /doctors/{uid}/{file=**} {
+      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if true; // tighten if needed
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

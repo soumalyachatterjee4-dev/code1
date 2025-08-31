@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXIGENT</title>
+  <link rel="icon" href="/e-192x192.png" type="image/png" />
+  <style>
+    /* Critical styles for recaptcha to ensure it's always available */
+    /* Hide Firebase reCAPTCHA container for invisible mode */
+    /* Keep the container in DOM (Firebase needs it) but remove from layout/vision */
+    #recaptcha-container {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Optional: keep badge visible (recommended for prod policy) */
+    .grecaptcha-badge { 
+      bottom: 24px !important; 
+      left: 24px !important; 
+    }
+  </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- 
+      reCAPTCHA container - IMPORTANT:
+      1. DO NOT remove this element
+      2. DO NOT hide this element with display:none or visibility:hidden
+      3. Keep it outside the React root to prevent it from being unmounted
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

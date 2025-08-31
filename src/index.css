@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { scroll-behavior: smooth; }
+  body { 
+    @apply bg-zinc-950 text-zinc-200 antialiased; 
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  ::selection { background: #afdde5; color: #0f172a; }
+}
+
+/* 
+  reCAPTCHA Styling
+  IMPORTANT: 
+  - Never hide the badge with display:none or visibility:hidden
+  - Required for both Firebase phone authentication
+  - Google requires the badge to remain visible
+  - Badge positioned in bottom-left to avoid overlap with forms
+*/
+.grecaptcha-badge {
+  /* Keep badge visible and above content but avoid blocking inputs.
+     Use a modest z-index so it sits above normal flow but below fixed modals. */
+  bottom: 24px !important;
+  left: 24px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 60 !important;
+  pointer-events: auto !important;
+}
+
+/* 
+  Firebase Phone Auth reCAPTCHA Container
+  This is the container that Firebase uses for phone auth
+  Positioned in bottom-left to avoid form overlaps
+*/
+#recaptcha-container {
+  /* Keep the reCAPTCHA container present but do not allow it to overlay UI.
+     The actual grecaptcha badge will float separately and remains visible. */
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: none !important; /* make the container non-interactive */
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* For invisible reCAPTCHA, ensure the iframe is properly displayed */
+iframe[src*="recaptcha"] {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+/* Hide scrollbars but keep scrolling enabled */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and old Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
